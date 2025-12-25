@@ -232,8 +232,8 @@ public class mainDasboard extends javax.swing.JFrame {
         
         //Sub Menu Start
         MenuItem barang = new MenuItem(null, true, iconBarang, "Barang ", null);
-        MenuItem jenis_barang = new MenuItem(null, true, iconJenisBarang, "Jenis Barang", null);
-        MenuItem distributor = new MenuItem(null, true, iconDistributor, "Distributor", null);
+        MenuItem jenis_barang = new MenuItem(null, true, iconJenisBarang, "Kategori Barang", null);
+        MenuItem distributor = new MenuItem(null, true, iconDistributor, "Supplier", null);
         MenuItem pengguna = new MenuItem(null, true, iconUser, "Pengguna", new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

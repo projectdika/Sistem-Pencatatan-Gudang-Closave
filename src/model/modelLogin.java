@@ -10,16 +10,16 @@ package model;
  */
 public class modelLogin {
 
-    private String user_id;
+    private String id_user;
     private String username;
-    private String password;
+    private String pass_user;
     
-    public String getUser_id() {
-        return user_id;
+    public String getId_user() {
+        return id_user;
     }
 
-    public void setUser_id(String user_id) {
-        this.user_id = user_id;
+    public void setId_user(String id_user) {
+        this.id_user = id_user;
     }
 
     public String getUsername() {
@@ -30,12 +30,11 @@ public class modelLogin {
         this.username = username;
     }
 
-    public String getPassword() {
-        return password;
+    public String getPass_user() {
+        return pass_user;
     }
 
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPass_user(String pass_user) {
+        this.pass_user = pass_user;
     }
-
 }
