@@ -16,8 +16,8 @@ public interface serviceBarang {
     
     modelBarang getByid (String id); 
     
-    List<modelBarang> ambilData();
-    List<modelBarang> ambilData2();
+    List<modelBarang> GetDataByID();
+    List<modelBarang> GetData();
     
     List<modelBarang> pencarian(String id);
     List<modelBarang> pencarian2(String id);

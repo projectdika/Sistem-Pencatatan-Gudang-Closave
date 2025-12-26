@@ -14,7 +14,9 @@ import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import view.FormPengguna;
+import view.MasterBarang;
 import login.Login;
+import view.MasterKategoriBarang;
 
 /**
  *
@@ -231,8 +233,25 @@ public class mainDasboard extends javax.swing.JFrame {
         // Image Menu End
         
         //Sub Menu Start
-        MenuItem barang = new MenuItem(null, true, iconBarang, "Barang ", null);
-        MenuItem jenis_barang = new MenuItem(null, true, iconJenisBarang, "Kategori Barang", null);
+        MenuItem barang = new MenuItem(null, true, iconBarang, "Barang ", new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pn_utama.removeAll();
+                pn_utama.add(new MasterBarang());
+                pn_utama.repaint();
+                pn_utama.revalidate();
+            }
+        });
+        
+        MenuItem jenis_barang = new MenuItem(null, true, iconJenisBarang, "Kategori Barang", new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                pn_utama.removeAll();
+                pn_utama.add(new MasterKategoriBarang());
+                pn_utama.repaint();
+                pn_utama.revalidate();
+            }
+        });
         MenuItem distributor = new MenuItem(null, true, iconDistributor, "Supplier", null);
         MenuItem pengguna = new MenuItem(null, true, iconUser, "Pengguna", new ActionListener() {
             @Override

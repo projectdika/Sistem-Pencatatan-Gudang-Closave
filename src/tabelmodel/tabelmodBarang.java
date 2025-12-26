@@ -18,7 +18,7 @@ public class tabelmodBarang extends AbstractTableModel{
     
     private List<modelBarang> list = new ArrayList<>();
     
-    public void tambahBarang(modelBarang modbar){
+    public void tambahData(modelBarang modbar){
         list.add(modbar);
         fireTableRowsInserted(list.size() - 1, list.size() -1);
         JOptionPane.showMessageDialog(null, "Data Berhasil di Tambah");
@@ -55,44 +55,44 @@ public class tabelmodBarang extends AbstractTableModel{
     public modelBarang getData(int index){
         return list.get(index);
     }
-
+    
     @Override
     public int getRowCount() {
         return list.size();
     }
+    
+    private final String[] columnNames = {"No", "Id Barang","Id Kategori", "Nama Kategori", "Nama Barang", "Satuan", "Harga", "Stok"};
 
     @Override
     public int getColumnCount() {
-        return 8;
+        return columnNames.length;
     }
 
     @Override
     public Object getValueAt(int rowIndex, int columnIndex) {
-        switch (columnIndex){
-            case 0: return list.get(rowIndex).getBarang_id();
-            case 1: return list.get(rowIndex).getKategori_barang().getKategori_id();
-            case 2: return list.get(rowIndex).getKategori_barang().getNama_kategori();
-            case 3: return list.get(rowIndex).getNama_barang();
-            case 4: return list.get(rowIndex).getSatuan();
-            case 5: return list.get(rowIndex).getHarga();
-            case 6: return list.get(rowIndex).getStok();
-            default: return null;
+        if (columnIndex==0){
+            return "  " + (rowIndex + 1);
+        } else {
+            switch (columnIndex - 1){
+                case 0: return list.get(rowIndex).getBarang_id();
+                case 1: return list.get(rowIndex).getKategori_barang().getKategori_id();
+                case 2: return list.get(rowIndex).getKategori_barang().getNama_kategori();
+                case 3: return list.get(rowIndex).getNama_barang();
+                case 4: return list.get(rowIndex).getSatuan();
+                case 5: return list.get(rowIndex).getHarga();
+                case 6: return list.get(rowIndex).getStok();
+                default: return null;
+            }
         }
     }
     
     public String getColumnName(int column){
-        switch(column){
-            case 0: return "Id Barang";
-            case 1: return "Id Kategori";
-            case 2: return "Nama Kategori";
-            case 3: return "Nama Barang";
-            case 4: return "Satuan";
-            case 5: return "Harga";
-            case 6: return "Stok";
-
-            
-            default: return null;
+        if (column == 0){
+            return "   " + columnNames[column];
+        } else{
+            return columnNames[column];
         }
+        
     }
     
 }
